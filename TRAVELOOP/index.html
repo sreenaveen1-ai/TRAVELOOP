@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Traveloop</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fb;
+      color:#222;
+    }
+
+    header{
+      background:#2563eb;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:20px 0;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:20px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#2563eb;
+    }
+
+    input,
+    textarea,
+    select{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+    }
+
+    button{
+      margin-top:15px;
+      padding:12px 20px;
+      border:none;
+      border-radius:8px;
+      background:#2563eb;
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#1e4fc7;
+    }
+
+    .trip-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .trip-card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .trip-card h3{
+      color:#2563eb;
+      margin-bottom:10px;
+    }
+
+    .budget{
+      font-size:18px;
+      font-weight:bold;
+      color:green;
+    }
+
+    .activity{
+      background:#eef4ff;
+      padding:10px;
+      border-radius:8px;
+      margin-top:10px;
+    }
+
+    .checklist-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .dashboard-boxes{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+      margin-top:20px;
+    }
+
+    .box{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .box h3{
+      color:#2563eb;
+      margin-bottom:10px;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+      background:#2563eb;
+      color:white;
+    }
+
+    .note{
+      background:#fff7d6;
+      padding:10px;
+      border-radius:8px;
+      margin-top:10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    Traveloop - Personalized Travel Planner
+  </header>
+
+  <div class="container">
+
+    <!-- LOGIN SECTION -->
+
+    <div class="card">
+      <h2>Login / Signup</h2>
+
+      <input type="email" placeholder="Enter Email">
+
+      <input type="password" placeholder="Enter Password">
+
+      <button>Login</button>
+
+      <button>Signup</button>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="card">
+      <h2>Dashboard</h2>
+
+      <p>Welcome to Traveloop. Plan your perfect trip easily.</p>
+
+      <div class="dashboard-boxes">
+
+        <div class="box">
+          <h3>12</h3>
+          <p>Total Trips</p>
+        </div>
+
+        <div class="box">
+          <h3>8</h3>
+          <p>Visited Cities</p>
+        </div>
+
+        <div class="box">
+          <h3>₹45,000</h3>
+          <p>Total Budget</p>
+        </div>
+
+        <div class="box">
+          <h3>5</h3>
+          <p>Upcoming Trips</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CREATE TRIP -->
+
+    <div class="card">
+      <h2>Create Trip</h2>
+
+      <input type="text" placeholder="Trip Name">
+
+      <textarea placeholder="Trip Description"></textarea>
+
+      <input type="date">
+
+      <input type="date">
+
+      <input type="number" placeholder="Budget">
+
+      <button>Create Trip</button>
+    </div>
+
+    <!-- MY TRIPS -->
+
+    <div class="card">
+      <h2>My Trips</h2>
+
+      <div class="trip-list">
+
+        <div class="trip-card">
+
+          <h3>Goa Vacation</h3>
+
+          <p>5 Days beach vacation with friends.</p>
+
+          <p><b>Dates:</b> 10 June - 15 June</p>
+
+          <p class="budget">Budget: ₹15,000</p>
+
+          <button>View Trip</button>
+
+        </div>
+
+        <div class="trip-card">
+
+          <h3>Delhi Tour</h3>
+
+          <p>Historical and food exploration trip.</p>
+
+          <p><b>Dates:</b> 20 July - 25 July</p>
+
+          <p class="budget">Budget: ₹25,000</p>
+
+          <button>View Trip</button>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ITINERARY -->
+
+    <div class="card">
+      <h2>Itinerary Builder</h2>
+
+      <div class="activity">
+        <h3>Day 1 - Goa</h3>
+
+        <p>Beach Visit</p>
+
+        <p>Cost: ₹2000</p>
+      </div>
+
+      <div class="activity">
+        <h3>Day 2 - Goa</h3>
+
+        <p>Water Sports</p>
+
+        <p>Cost: ₹5000</p>
+      </div>
+
+      <button>Add Activity</button>
+    </div>
+
+    <!-- CITY SEARCH -->
+
+    <div class="card">
+      <h2>City Search</h2>
+
+      <input type="text" placeholder="Search City">
+
+      <div class="activity">
+        <h3>Mumbai</h3>
+        <p>India</p>
+        <button>Add To Trip</button>
+      </div>
+
+      <div class="activity">
+        <h3>Paris</h3>
+        <p>France</p>
+        <button>Add To Trip</button>
+      </div>
+    </div>
+
+    <!-- ACTIVITY SEARCH -->
+
+    <div class="card">
+      <h2>Activity Search</h2>
+
+      <div class="activity">
+        <h3>Scuba Diving</h3>
+        <p>Adventure Activity</p>
+        <p>₹3500</p>
+        <button>Add Activity</button>
+      </div>
+
+      <div class="activity">
+        <h3>Food Tour</h3>
+        <p>Explore Local Foods</p>
+        <p>₹1200</p>
+        <button>Add Activity</button>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+
+    <div class="card">
+      <h2>Budget Breakdown</h2>
+
+      <p>Hotel: ₹10,000</p>
+
+      <p>Transport: ₹8,000</p>
+
+      <p>Food: ₹5,000</p>
+
+      <p>Activities: ₹7,000</p>
+
+      <h3>Total Budget: ₹30,000</h3>
+    </div>
+
+    <!-- CHECKLIST -->
+
+    <div class="card">
+      <h2>Packing Checklist</h2>
+
+      <div class="checklist-item">
+        <input type="checkbox">
+        <label>Passport</label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox">
+        <label>Clothes</label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox">
+        <label>Camera</label>
+      </div>
+
+      <button>Add Item</button>
+    </div>
+
+    <!-- NOTES -->
+
+    <div class="card">
+      <h2>Trip Notes</h2>
+
+      <textarea placeholder="Write travel notes..."></textarea>
+
+      <div class="note">
+        Hotel check-in at 2 PM.
+      </div>
+
+      <button>Save Note</button>
+    </div>
+
+    <!-- PROFILE -->
+
+    <div class="card">
+      <h2>User Profile</h2>
+
+      <input type="text" placeholder="Full Name">
+
+      <input type="email" placeholder="Email">
+
+      <input type="text" placeholder="Language Preference">
+
+      <button>Update Profile</button>
+    </div>
+
+    <!-- PUBLIC SHARE -->
+
+    <div class="card">
+      <h2>Public Itinerary Share</h2>
+
+      <p>Share your trip with friends.</p>
+
+      <input type="text" value="https://traveloop.com/share/goa-trip">
+
+      <button>Copy Link</button>
+    </div>
+
+    <!-- ADMIN -->
+
+    <div class="card">
+      <h2>Admin Dashboard</h2>
+
+      <p>Total Users: 1500</p>
+
+      <p>Total Trips: 4200</p>
+
+      <p>Most Popular City: Goa</p>
+
+      <p>Most Popular Activity: Scuba Diving</p>
+    </div>
+
+  </div>
+
+  <footer>
+    Traveloop © 2026 | Smart Travel Planning Platform
+  </footer>
+
+</body>
+</html>
